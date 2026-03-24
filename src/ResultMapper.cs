@@ -38,3 +38,11 @@ internal static class ResultMapper
             throw new DiceDbException(r.Message ?? "Unknown error");
     }
 }
+
+internal class DiceDbException : Exception
+{
+    public DiceDbException(string unknownError)
+    {
+        throw new NotImplementedException();
+    }
+}

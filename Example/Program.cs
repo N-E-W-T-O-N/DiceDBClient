@@ -2,7 +2,7 @@
 
 using DiceDB;
 
-DiceClient db = new();
+DiceClient db = new("localhost",7379);
 
 await db.ConnectAsync().ConfigureAwait(false);
 
