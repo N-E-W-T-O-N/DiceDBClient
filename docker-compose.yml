@@ -1,0 +1,24 @@
+services:
+  dicedb:
+    image: dicedb/dicedb:latest
+    container_name: dicedb
+    ports:
+      - "6379:6379"
+    command: dicedb-server --port 6379 --maxmemory 500mb --protected-mode no
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "dicedb-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: dicedb_backend
+    depends_on:
+      dicedb:
+        condition: service_healthy
+    environment:
+      DICEDB_HOST: dicedb
+      DICEDB_PORT: "6379"
+    restart: on-failure
